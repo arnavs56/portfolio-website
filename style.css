@@ -1,0 +1,155 @@
+/* ========== 1. THEME (3 main colors) ========== */
+:root {
+  --bg: #0e1621;       /* dark background */
+  --card: #162231;     /* card background */
+  --teal: #2dd4bf;     /* main accent */
+  --amber: #fbbf24;    /* second accent */
+  --text: #e6edf3;
+  --muted: #9aa8b8;
+}
+
+/* ========== 2. BASE (mobile-first) ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 100%; }
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+h1, h2, h3, .logo { font-family: "Sora", sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* ========== 3. HEADER (Flexbox) ========== */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem 5%;
+  background: rgba(14, 22, 33, 0.95);
+}
+.logo { font-size: 1.5rem; font-weight: 700; }
+.logo span { color: var(--teal); }
+.menu-btn { background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+.nav { display: none; width: 100%; flex-direction: column; gap: 0.8rem; padding-top: 1rem; }
+.nav.open { display: flex; }
+.nav a { position: relative; transition: color 0.3s; }
+.nav a:hover { color: var(--teal); }
+.nav a::after {                       /* underline grows on hover */
+  content: ""; position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 2px; background: var(--teal); transition: width 0.3s;
+}
+.nav a:hover::after { width: 100%; }
+
+/* ========== 4. HERO (Flexbox) ========== */
+.hero {
+  min-height: 90vh;
+  display: flex; flex-direction: column-reverse;   /* mobile: image first */
+  justify-content: center; align-items: center;
+  gap: 2rem; padding: 3rem 5%; text-align: center;
+}
+.hello { color: var(--muted); }
+.hero h1 { font-size: 2.6rem; line-height: 1.1; }
+.role {
+  font-size: 1.5rem; margin: 0.5rem 0 1rem;
+  animation: colorChange 4s infinite;             /* color-changing text */
+}
+.intro { color: var(--muted); max-width: 32rem; margin: 0 auto 1.5rem; }
+.btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-text { animation: fadeUp 1s ease both; }    /* one load animation */
+
+.avatar {
+  width: 12rem; height: 12rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 700 3.5rem "Sora", sans-serif; color: var(--bg);
+  background: linear-gradient(135deg, var(--teal), var(--amber));
+  animation: float 3s ease-in-out infinite;
+}
+.hero-img img { width: 12rem; height: 12rem; border-radius: 50%; object-fit: cover; }
+
+/* ========== 5. BUTTONS ========== */
+.btn {
+  display: inline-block; padding: 0.8rem 1.6rem;
+  background: var(--teal); color: var(--bg);
+  border: 2px solid var(--teal); border-radius: 0.5rem;
+  font-weight: 500; font-size: 1rem; cursor: pointer;
+  transition: transform 0.3s, background 0.3s, color 0.3s;
+}
+.btn:hover { transform: translateY(-4px) scale(1.05); }
+.btn-outline { background: transparent; color: var(--teal); }
+.btn-outline:hover { background: var(--teal); color: var(--bg); }
+
+/* ========== 6. SECTIONS ========== */
+.section { padding: 4rem 5%; max-width: 70rem; margin: 0 auto; }
+.title { font-size: 1.9rem; margin-bottom: 1.5rem; }
+.about-text { max-width: 42rem; color: var(--muted); }
+
+/* ========== 7. GRID (skills + projects) ========== */
+.grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }   /* mobile: 1 column */
+.card {
+  background: var(--card); padding: 1.5rem; border-radius: 0.8rem;
+  border-top: 3px solid var(--amber);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 0.8rem 1.5rem rgba(0, 0, 0, 0.4); }
+.card h3 { margin-bottom: 0.4rem; color: var(--teal); }
+.card p { color: var(--muted); }
+
+/* ========== 8. FORM ========== */
+.form { display: flex; flex-direction: column; gap: 0.6rem; max-width: 34rem; }
+.form input, .form textarea {
+  padding: 0.8rem; background: var(--card); color: var(--text);
+  border: 2px solid transparent; border-radius: 0.5rem;
+  font: inherit; transition: border-color 0.3s;
+}
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--teal); }
+.form .btn { margin-top: 0.6rem; align-self: flex-start; }
+.status { min-height: 1.5rem; }
+.status.error { color: #f87171; }
+.status.ok { color: var(--teal); }
+
+/* ========== 9. FOOTER (Flexbox) ========== */
+.footer {
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  padding: 2rem 5%; background: var(--card); color: var(--muted);
+}
+.footer-links { display: flex; gap: 1.2rem; }
+.footer-links a { transition: color 0.3s; }
+.footer-links a:hover { color: var(--teal); }
+
+/* ========== 10. KEYFRAME ANIMATIONS ========== */
+@keyframes colorChange {
+  0%   { color: var(--teal); }
+  50%  { color: var(--amber); }
+  100% { color: var(--teal); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.8rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ========== 11. TABLET (600px and up) ========== */
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }     /* 2 columns */
+  .hero h1 { font-size: 3.4rem; }
+  .footer { flex-direction: row; justify-content: space-between; }
+}
+
+/* ========== 12. DESKTOP (900px and up) ========== */
+@media (min-width: 900px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; flex-direction: row; width: auto; padding-top: 0; gap: 2rem; }
+  .hero { flex-direction: row; justify-content: space-between; text-align: left; }
+  .intro { margin-left: 0; }
+  .btn-row { justify-content: flex-start; }
+  .grid { grid-template-columns: repeat(3, 1fr); }     /* 3 columns */
+  .avatar, .hero-img img { width: 18rem; height: 18rem; font-size: 5rem; }
+  .hero h1 { font-size: 4rem; }
+}

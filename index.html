@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arnav Saini | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER (Flexbox: logo left, links right) -->
+  <header class="header">
+    <a href="#home" class="logo">Arnav<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO (Flexbox: text left, image right) -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="hello">Hello, I'm</p>
+        <h1>Arnav Saini</h1>
+        <h2 class="role">Full Stack Developer</h2>
+        <p class="intro">B.Tech student who loves building clean, fast and responsive websites.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn">View my work</a>
+          <a href="#contact" class="btn btn-outline">Contact me</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <!-- Replace this circle with your photo: <img src="photo.jpg" alt="Arnav Saini"> -->
+        <div class="avatar">AS</div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section class="section" id="about">
+      <h2 class="title">About me</h2>
+      <p class="about-text">
+        I am Arnav Saini, a B.Tech (Core) Section E student at K.R. Mangalam University.
+        I enjoy turning ideas into working websites using HTML, CSS and JavaScript.
+        I am currently learning responsive design, and I want to grow into a full stack
+        developer who builds useful products.
+      </p>
+    </section>
+
+    <!-- 4. SKILLS (CSS Grid cards) -->
+    <section class="section" id="skills">
+      <h2 class="title">Skills</h2>
+      <div class="grid">
+        <div class="card"><h3>HTML5</h3><p>Semantic, clean page structure.</p></div>
+        <div class="card"><h3>CSS3</h3><p>Flexbox, Grid, animations.</p></div>
+        <div class="card"><h3>JavaScript</h3><p>DOM, events, form handling.</p></div>
+        <div class="card"><h3>Responsive Design</h3><p>Mobile-first with media queries.</p></div>
+        <div class="card"><h3>Git &amp; GitHub</h3><p>Version control and hosting code.</p></div>
+        <div class="card"><h3>Problem Solving</h3><p>Breaking big tasks into small steps.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS (CSS Grid cards) -->
+    <section class="section" id="projects">
+      <h2 class="title">Projects</h2>
+      <div class="grid">
+        <div class="card"><h3>Portfolio Website</h3><p>This responsive one-page site built with Flexbox, Grid and animations.</p></div>
+        <div class="card"><h3>Lab 2 Project</h3><p>My earlier HTML/CSS lab work.</p></div>
+        <div class="card"><h3>To-Do App</h3><p>Sample project: add and remove tasks using JavaScript.</p></div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section class="section" id="contact">
+      <h2 class="title">Contact me</h2>
+      <form class="form" id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message"></textarea>
+        <button type="submit" class="btn">Send message</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Arnav Saini. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#home">Top</a>
+      <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
